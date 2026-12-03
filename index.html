@@ -7,7 +7,7 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{background:#000;color:#f2f0ff;font-family:Gelasio,Georgia,serif;overflow-x:hidden}
-.stars{position:fixed;inset:0;z-index:0;pointer-events:none;background:
+.stars{position:fixed;inset:0;z-index:0;pointer-events:none;animation:twinkle 4.4s ease-in-out infinite alternate;background:
  radial-gradient(1.5px 1.5px at 12% 22%, #fff8, transparent),
  radial-gradient(1px 1px at 32% 68%, #fff6, transparent),
  radial-gradient(1.5px 1.5px at 58% 12%, #fff7, transparent),
@@ -27,8 +27,8 @@ header nav a:hover{color:#00eaff}
 .hero .safe{margin-top:14px;font-size:clamp(17px,2.6vw,22px);color:#ffe9a8}
 .hero .safe b{color:#ffd94d}
 .worldmap{position:relative;margin:30px auto 6px;max-width:1080px}
-.worldmap .plate{width:100%;display:block;border-radius:18px;animation:breathe 7s ease-in-out infinite alternate}
-@keyframes breathe{from{transform:scale(1)}to{transform:scale(1.035)}}
+.worldmap .plate{width:100%;display:block;border-radius:18px;animation:breathe 3.2s ease-in-out infinite alternate}
+@keyframes breathe{from{transform:scale(1)}to{transform:scale(1.05)}}@keyframes twinkle{from{opacity:.45}to{opacity:.95}}@keyframes logopulse{0%,100%{transform:scale(1);filter:drop-shadow(0 0 5px rgba(0,234,255,.45))}50%{transform:scale(1.04);filter:drop-shadow(0 0 13px rgba(0,234,255,.8))}}header img{animation:logopulse 2s ease-in-out infinite}
 .hot{position:absolute;transform:translate(-50%,-50%);background:#05050fd9;border:1.5px solid var(--c);color:#fff;
  padding:8px 14px;border-radius:999px;font-size:14.5px;text-decoration:none;white-space:nowrap;
  box-shadow:0 0 16px var(--c),inset 0 0 8px #ffffff22;animation:floaty 5s ease-in-out infinite alternate}
