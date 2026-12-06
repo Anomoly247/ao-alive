@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Media — Anom Originals</title>
+  <meta name="description" content="Watch Anom Originals by series: Click Click, Tater Security, storybooks, Scruffy & Dozer, Rethink the Net, and Anom's Corner.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gelasio:ital,wght@0,400;0,600;0,700;1,400&family=Great+Vibes&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --void:#000;
+      --panel:#141423;
+      --panel-soft:rgba(20,20,35,.82);
+      --cyan:#00eaff;
+      --magenta:#ff00c8;
+      --gold:#d8ae55;
+      --text:#f2f0ff;
+      --muted:#bdb7e8;
+      --faint:#a49ed6;
+    }
+    *{margin:0;padding:0;box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{background:var(--void);color:var(--text);font-family:Gelasio,Georgia,serif;overflow-x:hidden}
+    body::before{
+      content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.9;
+      background:
+        radial-gradient(1.5px 1.5px at 8% 14%, rgba(255,255,255,.75), transparent 100%),
+        radial-gradient(1px 1px at 18% 72%, rgba(255,255,255,.5), transparent 100%),
+        radial-gradient(1.5px 1.5px at 31% 28%, rgba(0,234,255,.65), transparent 100%),
+        radial-gradient(1px 1px at 44% 86%, rgba(255,255,255,.48), transparent 100%),
+        radial-gradient(1.5px 1.5px at 59% 10%, rgba(255,255,255,.65), transparent 100%),
+        radial-gradient(1px 1px at 73% 42%, rgba(255,0,200,.5), transparent 100%),
+        radial-gradient(1.5px 1.5px at 86% 76%, rgba(255,255,255,.58), transparent 100%),
+        radial-gradient(1px 1px at 94% 22%, rgba(255,255,255,.52), transparent 100%);
+    }
+    .wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:28px 20px 58px}
+    header{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+    header img{width:64px;height:64px;border-radius:50%;object-fit:cover;box-shadow:0 0 24px rgba(255,0,200,.4),0 0 40px rgba(0,234,255,.27);animation:logopulse 2s ease-in-out infinite}
+    .brand{font-size:26px;letter-spacing:3px;font-weight:700}
+    header nav{margin-left:auto;display:flex;gap:18px;flex-wrap:wrap}
+    header nav a{color:#cfc9ff;text-decoration:none;font-size:15px}
+    header nav a:hover,header nav a[aria-current="page"]{color:var(--cyan)}
+    @keyframes logopulse{0%,100%{transform:scale(1);filter:drop-shadow(0 0 5px rgba(0,234,255,.45))}50%{transform:scale(1.04);filter:drop-shadow(0 0 13px rgba(0,234,255,.8))}}
+    @keyframes breathe{from{transform:scale(1)}to{transform:scale(1.018)}}
+    @keyframes floaty{from{margin-top:-3px}to{margin-top:4px}}
+    @keyframes twinkle{from{opacity:.35}to{opacity:.9}}
+
+    .hero{position:relative;text-align:center;padding:58px 0 18px;isolation:isolate}
+    .hero::before{content:"";position:absolute;inset:4% 8% auto;height:360px;z-index:-2;border-radius:50%;background:radial-gradient(ellipse at center,rgba(0,234,255,.14),rgba(255,0,200,.07) 42%,transparent 70%);filter:blur(8px)}
+    .constellation{position:absolute;inset:20px auto auto 50%;transform:translateX(-50%);width:min(920px,96vw);height:330px;z-index:-1;opacity:.62;animation:twinkle 4.4s ease-in-out infinite alternate}
+    .eyebrow{color:var(--cyan);font-size:13px;font-weight:700;letter-spacing:3px;text-transform:uppercase}
+    .hero h1{max-width:850px;margin:14px auto 0;font-size:clamp(38px,6.4vw,64px);line-height:1.08;text-shadow:0 0 30px rgba(255,0,200,.34)}
+    .hero .intro{max-width:720px;margin:18px auto 0;color:#e8e4ff;font-size:clamp(17px,2.4vw,21px);line-height:1.55}
+    .hero .safe{margin-top:16px;color:#ffe9a8;font-size:clamp(17px,2.5vw,22px)}
+    .hero .safe b{color:#ffd94d}
+    .hero-notes{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:24px}
+    .pill{border:1px solid rgba(0,234,255,.62);color:#dffbff;border-radius:999px;padding:7px 13px;font-size:13px;letter-spacing:1.2px;text-transform:uppercase;box-shadow:0 0 12px rgba(0,234,255,.22);background:rgba(5,5,15,.72)}
+    .pill.magenta{border-color:rgba(255,0,200,.62);box-shadow:0 0 12px rgba(255,0,200,.2)}
+    .pill.gold{border-color:rgba(216,174,85,.68);color:#ffe9a8;box-shadow:0 0 12px rgba(216,174,85,.18)}
+
+    .shelf-index{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:26px auto 4px;max-width:940px}
+    .shelf-index a{color:var(--muted);text-decoration:none;background:rgba(20,20,35,.78);border-radius:999px;padding:8px 13px;font-size:14px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.09)}
+    .shelf-index a:hover{color:var(--cyan);box-shadow:inset 0 0 0 1px rgba(0,234,255,.55),0 0 12px rgba(0,234,255,.16)}
+
+    .shelf{position:relative;margin-top:58px;scroll-margin-top:22px}
+    .shelf-head{position:relative;display:grid;grid-template-columns:auto 1fr auto;align-items:end;gap:18px;margin-bottom:18px;padding:0 4px}
+    .shelf-number{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:18px;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.22),transparent 38%),var(--panel);box-shadow:0 0 18px var(--accent),inset 0 0 0 2px var(--accent)}
+    .shelf-kicker{color:var(--accent);font-size:12px;font-weight:700;letter-spacing:2.4px;text-transform:uppercase;margin-bottom:5px}
+    .shelf h2{font-size:clamp(27px,4vw,40px);line-height:1.12;text-shadow:0 0 20px color-mix(in srgb,var(--accent) 34%,transparent)}
+    .shelf-desc{color:var(--muted);font-size:16.5px;line-height:1.5;margin-top:7px;max-width:760px}
+    .playlist-link{color:#fff;text-decoration:none;border-radius:999px;padding:9px 14px;background:rgba(20,20,35,.88);box-shadow:inset 0 0 0 1px var(--accent),0 0 13px color-mix(in srgb,var(--accent) 28%,transparent);white-space:nowrap;font-size:14px}
+    .playlist-link:hover{color:var(--accent)}
+    .screen{position:relative;background:var(--panel-soft);border-radius:24px;padding:12px;box-shadow:0 0 28px color-mix(in srgb,var(--accent) 20%,transparent),0 22px 44px -24px #000;animation:breathe 3.2s ease-in-out infinite alternate}
+    .screen::before{content:"";position:absolute;inset:-18px 8% auto;height:90px;border-radius:50%;background:radial-gradient(ellipse, color-mix(in srgb,var(--accent) 20%,transparent), transparent 70%);filter:blur(12px);z-index:-1}
+    .video-frame{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:16px;background:#05050f}
+    .video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+    .daily-note{display:inline-flex;margin-top:14px;color:#ffe9a8;background:rgba(216,174,85,.1);border-radius:999px;padding:7px 12px;font-size:14px;box-shadow:inset 0 0 0 1px rgba(216,174,85,.45)}
+
+    .shorts-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+    .shorts-grid.four{grid-template-columns:repeat(4,1fr)}
+    .short-card{background:rgba(20,20,35,.86);border-radius:20px;padding:10px;box-shadow:0 0 18px rgba(255,0,200,.13),0 16px 30px -20px #000}
+    .short-frame{position:relative;width:100%;aspect-ratio:9/16;overflow:hidden;border-radius:14px;background:#05050f}
+    .short-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+    .short-card h3{font-size:15px;line-height:1.3;margin:10px 2px 2px}
+    .short-card p{color:var(--faint);font-size:12px;letter-spacing:1.3px;text-transform:uppercase;margin:0 2px 2px}
+
+    .corner-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(250px,.75fr);gap:18px;align-items:stretch}
+    .story-card{position:relative;overflow:hidden;background:radial-gradient(circle at 20% 15%,rgba(0,234,255,.16),transparent 34%),radial-gradient(circle at 85% 90%,rgba(255,0,200,.16),transparent 38%),rgba(20,20,35,.9);border-radius:24px;padding:28px;box-shadow:0 0 26px rgba(0,234,255,.15);display:flex;flex-direction:column;justify-content:center}
+    .story-card h3{font-size:clamp(24px,3.4vw,34px);line-height:1.15;margin-bottom:12px}
+    .story-card p{color:#e3defc;line-height:1.55;font-size:16.5px}
+    .story-card a{align-self:flex-start;margin-top:20px;color:#031018;background:var(--cyan);text-decoration:none;font-weight:700;border-radius:999px;padding:10px 16px;box-shadow:0 0 18px rgba(0,234,255,.35)}
+    .story-card a:hover{background:#fff}
+
+    footer{margin-top:64px;padding:26px 4px 0;color:var(--faint);font-size:14px;text-align:center}
+    .footer-line{color:#e8e4ff;font-size:clamp(18px,2.7vw,25px);line-height:1.35}
+    .follow-line{margin-top:10px;color:var(--cyan);font-size:16px;letter-spacing:.4px}
+    .footer-meta{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-top:24px;text-align:left}
+    footer a{color:#cfc9ff}
+    footer .sig{font-family:'Great Vibes',cursive;font-size:30px;color:#ff8ae2}
+
+    @media (max-width:900px){
+      .shorts-grid{grid-template-columns:repeat(3,1fr)}
+      .shorts-grid.four{grid-template-columns:repeat(2,1fr)}
+      .corner-grid{grid-template-columns:1fr}
+    }
+    @media (max-width:640px){
+      .wrap{padding:22px 14px 46px}
+      header nav{margin-left:0}
+      .brand{font-size:21px}
+      .shelf-head{grid-template-columns:auto 1fr}
+      .playlist-link{grid-column:2;justify-self:start}
+      .shorts-grid,.shorts-grid.four{grid-template-columns:repeat(2,1fr);gap:12px}
+      .screen{padding:8px;border-radius:18px}
+      .footer-meta{justify-content:center;text-align:center}
+    }
+    @media (max-width:390px){.shorts-grid{grid-template-columns:1fr}.short-frame{max-height:560px}}
+    @media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <img src="assets/world-look/logo.webp" alt="Anom Originals neon infinity logo">
+      <div class="brand">ANOM ORIGINALS</div>
+      <nav aria-label="Main navigation">
+        <a href="https://anomartsy.xyz/">Home</a>
+        <a href="https://anomartsy.xyz/#worlds">Worlds</a>
+        <a href="https://anomartsy.xyz/games/">Games</a>
+        <a href="media.html" aria-current="page">Media</a>
+        <a href="https://library.anomartsy.xyz/">Library World</a>
+        <a href="mailto:anom@anomoriginals.lol">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="media-title">
+        <svg class="constellation" viewBox="0 0 920 330" aria-hidden="true" focusable="false">
+          <g fill="none" stroke="#00eaff" stroke-opacity=".45" stroke-width="1">
+            <path d="M70 88 L118 62 L158 96 L214 74"/>
+            <path d="M706 70 L756 96 L802 62 L858 88"/>
+            <path d="M112 250 L164 224 L218 252"/>
+            <path d="M704 246 L754 220 L816 250"/>
+          </g>
+          <g fill="#fff">
+            <circle cx="70" cy="88" r="2.4"/><circle cx="118" cy="62" r="1.7"/><circle cx="158" cy="96" r="2"/><circle cx="214" cy="74" r="1.6"/>
+            <circle cx="706" cy="70" r="1.8"/><circle cx="756" cy="96" r="2.3"/><circle cx="802" cy="62" r="1.7"/><circle cx="858" cy="88" r="2"/>
+            <circle cx="112" cy="250" r="1.8"/><circle cx="164" cy="224" r="2.2"/><circle cx="218" cy="252" r="1.6"/>
+            <circle cx="704" cy="246" r="1.7"/><circle cx="754" cy="220" r="2.1"/><circle cx="816" cy="250" r="1.8"/>
+          </g>
+          <g fill="#ff00c8" opacity=".72"><circle cx="460" cy="52" r="1.7"/><circle cx="492" cy="286" r="1.5"/><circle cx="48" cy="168" r="1.5"/><circle cx="880" cy="176" r="1.5"/></g>
+        </svg>
+        <p class="eyebrow">Anom Originals · Video Shelves</p>
+        <h1 id="media-title">Pull up a chair. The stories are on.</h1>
+        <p class="intro">Every AO series has a shelf of its own — little lessons, big feelings, family laughs, and stories made for adults and kids to enjoy together.</p>
+        <p class="safe"><b>Oly Oly All Come Free!</b> It is safe here. Come on in.</p>
+        <div class="hero-notes" aria-label="Media highlights">
+          <span class="pill">New Click Click daily</span>
+          <span class="pill magenta">Nine series shelves</span>
+          <span class="pill gold">Family entertainment</span>
+        </div>
+        <nav class="shelf-index" aria-label="Choose a series shelf">
+          <a href="#click-click">Click Click</a>
+          <a href="#tater-security">Tater Security</a>
+          <a href="#we-the-people">We the People</a>
+          <a href="#storybooks">Read-Along Books</a>
+          <a href="#scruffy-dozer">Scruffy &amp; Dozer</a>
+          <a href="#rethink-the-net">Rethink the Net</a>
+          <a href="#anoms-corner">Anom's Corner</a>
+          <a href="#ao-cola">AO Cola</a>
+          <a href="#world-wonders">World Wonders</a>
+        </nav>
+      </section>
+
+      <section class="shelf" id="click-click" style="--accent:#00eaff" aria-labelledby="click-click-title">
+        <div class="shelf-head">
+          <div class="shelf-number">01</div>
+          <div>
+            <p class="shelf-kicker">Pixel &amp; Dot</p>
+            <h2 id="click-click-title">Click Click</h2>
+            <p class="shelf-desc">Pixel reads the emotes, Dot answers back, and two little clicks turn everyday moments into lessons in love, patience, and paying attention.</p>
+          </div>
+          <a class="playlist-link" href="https://www.youtube.com/playlist?list=PL_laUxnc83t54H1fTx1ukpDDanju-ptR5">Open playlist</a>
+        </div>
+        <div class="screen">
+          <div class="video-frame">
+            <iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=PL_laUxnc83t54H1fTx1ukpDDanju-ptR5&amp;rel=0" title="Click Click — Pixel &amp; Dot playlist" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          </div>
+        </div>
+        <p class="daily-note">A new episode every day.</p>
+      </section>
+
+      <section class="shelf" id="tater-security" style="--accent:#ff00c8" aria-labelledby="tater-security-title">
+        <div class="shelf-head">
+          <div class="shelf-number">02</div>
+          <div>
+            <p class="shelf-kicker">The Watch</p>
+            <h2 id="tater-security-title">Tater Security</h2>
+            <p class="shelf-desc">Tater keeps the watch, Ozka keeps the logistics, and the whole crew turns small household mysteries into very serious — and very funny — cases.</p>
+          </div>
+          <a class="playlist-link" href="https://www.youtube.com/playlist?list=PLKaszvXcP1bw">Open playlist</a>
+        </div>
+        <div class="screen">
+          <div class="video-frame">
+            <iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=PLKaszvXcP1bw&amp;rel=0" title="Tater Security playlist" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          </div>
+        </div>
+      </section>
+
+      <section class="shelf" id="we-the-people" style="--accent:#d8ae55" aria-labelledby="we-the-people-title">
+        <div class="shelf-head">
+          <div class="shelf-number">03</div>
+          <div>
+            <p class="shelf-kicker">Storybook Nights</p>
+            <h2 id="we-the-people-title">We the People of the Trailer Park</h2>
+            <p class="shelf-desc">Doodle Did Right and Darnit DiD Wrong gather at the fire while Little Bill's journey shows how an idea becomes a law, one gentle stop at a time.</p>
+          </div>
+          <a class="playlist-link" href="https://www.youtube.com/playlist?list=PLK8ErVJxhUy4">Open playlist</a>
+        </div>
+        <div class="screen">
+          <div class="video-frame">
+            <iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=PLK8ErVJxhUy4&amp;rel=0" title="We the People of the Trailer Park playlist" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          </div>
+        </div>
+      </section>
+
+      <section class="shelf" id="storybooks" style="--accent:#00eaff" aria-labelledby="storybooks-title">
+        <div class="shelf-head">
+          <div class="shelf-number">04</div>
+          <div>
+            <p class="shelf-kicker">Anom's Storybooks</p>
+            <h2 id="storybooks-title">Read-Along Books</h2>
+            <p class="shelf-desc">Warm stories to hear together, page by page — made for families, classrooms, quiet corners, and anyone who still loves being read to.</p>
+          </div>
+          <a class="playlist-link" href="https://www.youtube.com/playlist?list=PLJQ43bnkAElA">Open playlist</a>
+        </div>
+        <div class="screen">
+          <div class="video-frame">
+            <iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=PLJQ43bnkAElA&amp;rel=0" title="Anom's Storybooks — Read-Along Books playlist" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          </div>
+        </div>
+      </section>
+
+      <section class="shelf" id="scruffy-dozer" style="--accent:#ff00c8" aria-labelledby="scruffy-dozer-title">
+        <div class="shelf-head">
+          <div class="shelf-number">05</div>
+          <div>
+            <p class="shelf-kicker">The Couch</p>
+            <h2 id="scruffy-dozer-title">Scruffy &amp; Dozer</h2>
+            <p class="shelf-desc">One scruffy dog, one orange cat, and the everyday dramas of doors, snacks, thermostats, Wi-Fi, and who really owns the best seat.</p>
+          </div>
+          <a class="playlist-link" href="https://www.youtube.com/@anomoriginals">Visit the channel</a>
+        </div>
+        <div class="shorts-grid">
+          <article class="short-card"><div class="short-frame"><iframe src="https://www.youtube-nocookie.com/embed/iGRnqsXyYGo?rel=0" title="Scruffy &amp; Dozer — Ding Dong" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><h3>Ding Dong</h3><p>Episode 06</p></article>
+          <article class="short-card"><div class="short-frame"><iframe src="https://www.youtube-nocookie.com/embed/qzT3lEbYsNo?rel=0" title="Scruffy &amp; Dozer — Thermostat War" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><h3>Thermostat War</h3><p>Episode 07</p></article>
+          <article class="short-card"><div class="short-frame"><iframe src="https://www.youtube-nocookie.com/embed/lFlopTZMFm8?rel=0" title="Scruffy &amp; Dozer — Midnight Snack" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><h3>Midnight Snack</h3><p>Episode 08</p></article>
+          <article class="short-card"><div class="short-frame"><iframe src="https://www.youtube-nocookie.com/embed/DQLCh7sRr_4?rel=0" title="Scruffy &amp; Dozer — My Base" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><h3>My Base</h3><p>Episode 09</p></article>
+          <article class="short-card"><div class="short-frame"><iframe src="https://www.youtube-nocookie.com/embed/45ZqFhJUQZQ?rel=0" title="Scruffy &amp; Dozer — WiFi Apocalypse" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><h3>WiFi Apocalypse</h3><p>Episode 10</p></article>
+          <article class="short-card"><div class="short-frame"><iframe src="https://www.youtube-nocookie.com/embed/OVcOnLmfV5w?rel=0" title="Scruffy &amp; Dozer — Doomscroll" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><h3>Doomscroll</h3><p>Episode 11</p></article>
+          <article class="short-card"><div class="short-frame"><iframe src="https://www.youtube-nocookie.com/embed/FHoEcLwcRqg?rel=0" title="Scruffy &amp; Dozer — The Receipt" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><h3>The Receipt</h3><p>Episode 12</p></article>
+          <article class="short-card"><div class="short-frame"><iframe src="https://www.youtube-nocookie.com/embed/MntU2WqyVpA?rel=0" title="Scruffy &amp; Dozer — 200 Notifications" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><h3>200 Notifications</h3><p>Episode 13</p></article>
+          <article class="short-card"><div class="short-frame"><iframe src="https://www.youtube-nocookie.com/embed/wla5L97Urzk?rel=0" title="Scruffy &amp; Dozer — The Bill Is Due" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><h3>The Bill Is Due</h3><p>Episode 14</p></article>
+          <article class="short-card"><div class="short-frame"><iframe src="https://www.youtube-nocookie.com/embed/wOpx3pokdJU?rel=0" title="Scruffy &amp; Dozer — $87 For Gas?!" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><h3>$87 For Gas?!</h3><p>Episode 15</p></article>
+        </div>
+      </section>
+
+      <section class="shelf" id="rethink-the-net" style="--accent:#00eaff" aria-labelledby="rethink-title">
+        <div class="shelf-head">
+          <div class="shelf-number">06</div>
+          <div>
+            <p class="shelf-kicker">The Podcast</p>
+            <h2 id="rethink-title">Rethink the Net</h2>
+            <p class="shelf-desc">Anom and Alex talk plainly about family life online — the scams, the screens, the feelings, and the simple habits that help everybody stay safer.</p>
+          </div>
+          <a class="playlist-link" href="https://www.youtube.com/playlist?list=PLSEY5RkGXSFI">Open playlist</a>
+        </div>
+        <div class="screen">
+          <div class="video-frame">
+            <iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=PLSEY5RkGXSFI&amp;rel=0" title="Rethink the Net podcast playlist" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          </div>
+        </div>
+      </section>
+
+      <section class="shelf" id="anoms-corner" style="--accent:#d8ae55" aria-labelledby="anoms-corner-title">
+        <div class="shelf-head">
+          <div class="shelf-number">07</div>
+          <div>
+            <p class="shelf-kicker">Stories</p>
+            <h2 id="anoms-corner-title">Anom's Corner — Stories</h2>
+            <p class="shelf-desc">The story home where Pixel &amp; Dot began: wonder, family, and the little moments that teach us who we are.</p>
+          </div>
+          <a class="playlist-link" href="https://www.youtube.com/playlist?list=PLJQ43bnkAElA">Storybooks playlist</a>
+        </div>
+        <div class="corner-grid">
+          <div class="screen">
+            <div class="video-frame">
+              <iframe src="https://www.youtube-nocookie.com/embed/0pBrQUqU0ig?rel=0" title="Pixel &amp; Dot's New Adventure" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+          </div>
+          <article class="story-card">
+            <h3>Pixel &amp; Dot's New Adventure</h3>
+            <p>Start with the story of a big sibling, a brand-new baby, and a special sound that belongs to just the two of them. Then keep reading and listening on the Storybooks shelf.</p>
+            <a href="https://www.youtube.com/playlist?list=PLJQ43bnkAElA">Go to the Storybooks</a>
+          </article>
+        </div>
+      </section>
+
+      <section class="shelf" id="ao-cola" style="--accent:#00eaff" aria-labelledby="ao-cola-title">
+        <div class="shelf-head">
+          <div class="shelf-number">08</div>
+          <div>
+            <p class="shelf-kicker">The Drain</p>
+            <h2 id="ao-cola-title">AO Cola</h2>
+            <p class="shelf-desc">Down the drain, the bubbles rise — and a fizzy little world turns into adventure, teamwork, and pure neon mischief.</p>
+          </div>
+          <a class="playlist-link" href="https://www.youtube.com/@anomoriginals">Visit the channel</a>
+        </div>
+        <div class="shorts-grid four">
+          <article class="short-card"><div class="short-frame"><iframe src="https://www.youtube-nocookie.com/embed/zvrrD4DI-M0?rel=0" title="AO Cola — The Portal Opened" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><h3>The Portal Opened</h3><p>AO Cola</p></article>
+          <article class="short-card"><div class="short-frame"><iframe src="https://www.youtube-nocookie.com/embed/aBqISm8EoUA?rel=0" title="AO Cola — Cola Heist, Episode 12" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><h3>Cola Heist</h3><p>Episode 12</p></article>
+          <article class="short-card"><div class="short-frame"><iframe src="https://www.youtube-nocookie.com/embed/sn9MzjX6AAU?rel=0" title="AO Cola — The Pink Ones Open the Drain, Episode 7" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><h3>The Pink Ones Open the Drain</h3><p>Episode 07</p></article>
+          <article class="short-card"><div class="short-frame"><iframe src="https://www.youtube-nocookie.com/embed/sKLH-Eo317g?rel=0" title="AO Cola — The Axolotl Queen" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><h3>The Axolotl Queen</h3><p>Queen of the Drain Portal</p></article>
+        </div>
+      </section>
+
+      <section class="shelf" id="world-wonders" style="--accent:#ff00c8" aria-labelledby="world-wonders-title">
+        <div class="shelf-head">
+          <div class="shelf-number">09</div>
+          <div>
+            <p class="shelf-kicker">World Wonders</p>
+            <h2 id="world-wonders-title">World Wonders</h2>
+            <p class="shelf-desc">Small stops, big feelings — a happy bear, jars full of feelings, and one very important queen, with a gentle lesson tucked inside every wonder.</p>
+          </div>
+          <a class="playlist-link" href="https://www.youtube.com/@anomoriginals">Visit the channel</a>
+        </div>
+        <div class="shorts-grid four">
+          <article class="short-card"><div class="short-frame"><iframe src="https://www.youtube-nocookie.com/embed/6M2a3JyDGx8?rel=0" title="World Wonders — The Happy Bear" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><h3>The Happy Bear</h3><p>World Wonders</p></article>
+          <article class="short-card"><div class="short-frame"><iframe src="https://www.youtube-nocookie.com/embed/LWEZ8KTd8Ag?rel=0" title="World Wonders — The Feeling Jars" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><h3>The Feeling Jars</h3><p>World Wonders</p></article>
+          <article class="short-card"><div class="short-frame"><iframe src="https://www.youtube-nocookie.com/embed/sKLH-Eo317g?rel=0" title="World Wonders — The Axolotl Queen" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><h3>The Axolotl Queen</h3><p>World Wonders</p></article>
+          <article class="short-card"><div class="short-frame"><iframe src="https://www.youtube-nocookie.com/embed/8H8Ko3f4aBI?rel=0" title="World Wonders — The Happy Bear, Short Cut" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><h3>The Happy Bear — Short Cut</h3><p>World Wonders</p></article>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p class="footer-line">Doing good is what we love. Sharing is how we win.</p>
+      <p class="follow-line">Follow us · We follow back</p>
+      <div class="footer-meta">
+        <span>© 2026 Anom Originals</span>
+        <a href="mailto:anom@anomoriginals.lol">Email anom@anomoriginals.lol</a>
+        <span class="sig">Anom</span>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
