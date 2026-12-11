@@ -8,7 +8,7 @@
 <title>Treat Heist — Tater &amp; Ozka · Anom Originals</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Gelasio:ital,wght@0,400;0,600;0,700;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
 <style>
   :root{
     --void:#000; --panel:#141423; --panel-soft:rgba(20,20,35,.82); --deep:#08080f;
@@ -20,7 +20,7 @@
   html{scroll-behavior:smooth}
   body{
     background:var(--void); color:var(--text);
-    font-family:Gelasio, Georgia, serif; overflow-x:hidden;
+    font-family:Georgia, serif; overflow-x:hidden;
     padding-bottom:max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
     -webkit-tap-highlight-color:transparent;
   }
@@ -42,7 +42,7 @@
   header.site{display:flex; align-items:center; gap:16px; flex-wrap:wrap}
   header.site img.logo{width:60px; height:60px; border-radius:50%; object-fit:cover;
     box-shadow:0 0 24px rgba(255,0,200,.4), 0 0 40px rgba(0,234,255,.27); animation:logopulse 2s ease-in-out infinite}
-  .brand{font-size:24px; letter-spacing:3px; font-weight:700}
+  .brand{font-size:24px; letter-spacing:3px; font-weight:700; white-space:nowrap; font-family:Georgia, serif}
   header.site nav{margin-left:auto; display:flex; gap:18px; flex-wrap:wrap}
   header.site nav a{color:#cfc9ff; text-decoration:none; font-size:15px}
   header.site nav a:hover, header.site nav a[aria-current="page"]{color:var(--cyan)}
@@ -58,7 +58,7 @@
   .hero::before{content:""; position:absolute; inset:4% 8% auto; height:340px; z-index:-2; border-radius:50%;
     background:radial-gradient(ellipse at center, rgba(0,234,255,.14), rgba(255,0,200,.07) 42%, transparent 70%); filter:blur(8px)}
   .eyebrow{color:var(--cyan); font-size:13px; font-weight:700; letter-spacing:3px; text-transform:uppercase}
-  .hero h1{max-width:850px; margin:14px auto 0; font-size:clamp(40px,6.4vw,66px); line-height:1.06; text-shadow:0 0 30px rgba(255,0,200,.34)}
+  .hero h1{max-width:850px; margin:14px auto 0; font-size:clamp(36px,6.4vw,66px); line-height:1.06; text-shadow:0 0 30px rgba(255,0,200,.34); white-space:nowrap; font-family:Georgia, serif}
   .hero h1 .c{color:var(--cyan); text-shadow:0 0 26px rgba(0,234,255,.5)}
   .hero .intro{max-width:700px; margin:18px auto 0; color:#e8e4ff; font-size:clamp(17px,2.4vw,20px); line-height:1.55}
   .hero .safe{margin-top:14px; color:#ffe9a8; font-size:clamp(16px,2.4vw,20px)}
@@ -79,7 +79,7 @@
   .num.gold{border-color:var(--gold); box-shadow:0 0 18px rgba(216,174,85,.5), inset 0 0 12px rgba(216,174,85,.22)}
   .kicker{color:var(--magenta); font-size:12.5px; font-weight:700; letter-spacing:3px; text-transform:uppercase}
   .kicker.c{color:var(--cyan)} .kicker.g{color:var(--gold)}
-  .shelf-head h2{font-size:clamp(30px,4.6vw,44px); line-height:1.12; margin-top:5px; text-shadow:0 0 22px rgba(0,234,255,.22)}
+  .shelf-head h2{font-size:clamp(14px,3.7vw,42px); line-height:1.12; margin-top:5px; text-shadow:0 0 22px rgba(0,234,255,.22); white-space:nowrap; font-family:Georgia, serif}
   .shelf-head p{color:var(--muted); font-size:16.5px; line-height:1.55; margin-top:8px; max-width:62ch}
 
   /* ---------- HUD ---------- */
@@ -98,7 +98,7 @@
   .overlay{position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center;
     text-align:center; gap:11px; background:rgba(3,3,9,.86); border-radius:12px; padding:22px; overflow:auto}
   .overlay[hidden]{display:none}
-  .overlay h3{margin:0; font-size:clamp(26px,5.4vw,40px); line-height:1.1}
+  .overlay h3{margin:0; font-size:clamp(16px,4.6vw,38px); line-height:1.1; white-space:nowrap; font-family:Georgia, serif}
   .overlay p{margin:0; color:var(--muted); max-width:48ch; font-size:clamp(14.5px,3.4vw,16.5px); line-height:1.55}
   .overlay p b{color:var(--text)}
   .overlay .lesson-line{color:var(--gold); font-weight:600}
@@ -106,7 +106,7 @@
   .trio img{object-fit:contain; filter:drop-shadow(0 6px 14px rgba(0,0,0,.6))}
   .trio .t-tater{height:104px} .trio .t-ozka{height:118px} .trio .t-troll{height:96px}
   .btnrow{display:flex; gap:10px; flex-wrap:wrap; justify-content:center}
-  .btn{appearance:none; border:0; cursor:pointer; border-radius:999px; font-family:Gelasio,Georgia,serif;
+  .btn{appearance:none; border:0; cursor:pointer; border-radius:999px; font-family:Georgia,serif;
     font-weight:700; font-size:17px; padding:13px 28px; min-height:52px; color:#04121a; background:var(--cyan);
     box-shadow:0 0 18px rgba(0,234,255,.35)}
   .btn:active{transform:scale(.97)}
@@ -122,7 +122,7 @@
   .dpad .sp{visibility:hidden}
   .actions{display:flex; flex-direction:column; gap:10px; align-items:stretch; flex:1; max-width:320px}
   #barkBtn{appearance:none; border:0; cursor:pointer; border-radius:999px; min-height:60px; position:relative; overflow:hidden;
-    font-family:Gelasio,Georgia,serif; font-weight:700; font-size:21px; letter-spacing:.05em;
+    font-family:Georgia,serif; font-weight:700; font-size:21px; letter-spacing:.05em;
     background:var(--magenta); color:#fff; box-shadow:0 0 22px rgba(255,0,200,.4)}
   #barkBtn:active{transform:scale(.97)}
   #barkBtn .cool{position:absolute; left:0; top:0; bottom:0; width:0%; background:rgba(0,0,0,.4)}
@@ -143,14 +143,14 @@
     background:radial-gradient(ellipse at 50% 88%, rgba(0,234,255,.13), transparent 65%); border-radius:12px}
   .cast .art img{max-height:228px; max-width:88%; object-fit:contain; animation:breathe 3.2s ease-in-out infinite}
   .cast .role{font-family:"Space Mono",monospace; font-size:11px; letter-spacing:.16em; margin-top:14px}
-  .cast h3{font-size:23px; margin:5px 0 6px}
+  .cast h3{font-size:23px; margin:5px 0 6px; white-space:nowrap; font-family:Georgia, serif}
   .cast p, .cast li{color:var(--muted); line-height:1.55; font-size:15.5px}
   .cast ul{margin:8px 0 0; padding-left:20px} .cast li{margin:5px 0}
   .cast p b, .cast li b{color:var(--text)}
   .role.c{color:var(--cyan)} .role.m{color:var(--magenta)} .role.g{color:var(--gold)} .role.t{color:var(--teal)}
   .lesson{margin-top:14px; border:1px solid rgba(216,174,85,.45); border-radius:16px; padding:22px; text-align:center;
     background:linear-gradient(180deg, rgba(216,174,85,.09), rgba(216,174,85,.02))}
-  .lesson .big{font-size:clamp(22px,4.6vw,30px); font-weight:700; color:var(--gold); margin:5px 0 7px}
+  .lesson .big{font-size:clamp(18px,4.2vw,30px); font-weight:700; color:var(--gold); margin:5px 0 7px; white-space:nowrap; font-family:Georgia, serif}
   .lesson p{color:var(--muted); margin:0 auto; max-width:58ch; line-height:1.55; font-size:15.5px}
 
   /* ---------- mount parking ---------- */
@@ -166,6 +166,18 @@
   .bay .bayno{font-family:"Space Mono",monospace; font-size:11px; letter-spacing:.2em; color:var(--faint); margin-top:14px}
   .bay .wait{color:var(--muted); font-size:14.5px; margin-top:3px}
   .park-note{text-align:center; color:var(--muted); margin-top:16px; font-size:15.5px; line-height:1.55}
+
+  /* Georgia titles — always one line */
+  h1,h2,h3{font-family:Georgia, serif; white-space:nowrap}
+  .shelf-head>div:last-child{min-width:0}
+  @media (max-width:560px){
+    .shelf-head{gap:10px}
+    .shelf-head .num{width:42px; height:42px; font-size:15px; margin-top:2px}
+    .shelf-head h2{font-size:clamp(12px,3.35vw,17px); letter-spacing:-.01em}
+    .hero h1{font-size:clamp(34px,11vw,52px)}
+    .overlay h3{font-size:clamp(15px,5.2vw,26px)}
+    .lesson .big{font-size:clamp(17px,5.4vw,24px)}
+  }
 
   footer{margin-top:56px; text-align:center; color:var(--faint); font-family:"Space Mono",monospace;
     font-size:12px; letter-spacing:.06em; line-height:1.9}
@@ -779,16 +791,23 @@ function draw(){
       ctx.fillStyle = '#d8ae55'; ctx.font = 'bold 9px "Space Mono", monospace';
       ctx.textAlign = 'center'; ctx.fillText('GOLD', tx, ty+18);
     } else {
-      drawBone(tx, ty, 10, '#e8e4ff');
+      var isCyan = (((+p[0] + +p[1]) / 2) % 2 === 0);
+      var treatColor = isCyan ? '#00eaff' : '#ff00c8';
+      ctx.save(); ctx.shadowColor = treatColor; ctx.shadowBlur = 12;
+      drawBone(tx, ty, 10, treatColor);
+      ctx.restore();
     }
   }
 
   for(var y=0; y<ROWS; y++) for(var x=0; x<COLS; x++){
     if(state.grid[y] && state.grid[y][x] === 1){
       ctx.fillStyle = '#141423'; ctx.fillRect(x*TW+1, y*TH+1, TW-2, TH-2);
-      ctx.strokeStyle = 'rgba(0,234,255,0.30)'; ctx.lineWidth = 1.5;
+      ctx.save();
+      ctx.shadowColor = 'rgba(216,174,85,0.55)'; ctx.shadowBlur = 6;
+      ctx.strokeStyle = 'rgba(232,200,122,0.85)'; ctx.lineWidth = 1.5;
       ctx.strokeRect(x*TW+2.5, y*TH+2.5, TW-5, TH-5);
-      ctx.fillStyle = 'rgba(0,234,255,0.10)';
+      ctx.restore();
+      ctx.fillStyle = 'rgba(216,174,85,0.35)';
       ctx.fillRect(x*TW+TW/2-2, y*TH+TH/2-2, 4, 4);
     }
   }
@@ -814,7 +833,7 @@ function draw(){
       if(i===0) ctx.moveTo(vx,vy); else ctx.lineTo(vx,vy);
     }
     ctx.closePath(); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = '#171106'; ctx.font = 'bold 11px Gelasio, Georgia, serif';
+    ctx.fillStyle = '#171106'; ctx.font = 'bold 11px Georgia, serif';
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('BARK!', 0, 1);
     ctx.restore();
   }
@@ -848,7 +867,7 @@ function draw(){
   if(state.msgT > 0 && state.mode === 'playing'){
     ctx.save();
     ctx.globalAlpha = Math.min(1, state.msgT/40);
-    ctx.font = 'bold 17px Gelasio, Georgia, serif'; ctx.textAlign = 'center';
+    ctx.font = 'bold 17px Georgia, serif'; ctx.textAlign = 'center';
     var mw = ctx.measureText(state.msg).width + 30;
     ctx.fillStyle = 'rgba(10,10,16,0.88)';
     roundRect(W/2 - mw/2, 12, mw, 34, 9); ctx.fill();
@@ -859,7 +878,7 @@ function draw(){
   }
   if(state.mode === 'paused'){
     ctx.fillStyle = 'rgba(4,4,10,0.65)'; ctx.fillRect(0,0,W,H);
-    ctx.fillStyle = '#f2f4ff'; ctx.font = 'bold 30px Gelasio, Georgia, serif';
+    ctx.fillStyle = '#f2f4ff'; ctx.font = 'bold 30px Georgia, serif';
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.fillText('⏸ PAUSED', W/2, H/2);
   }
