@@ -9,7 +9,7 @@
 
 <style>
   :root{
-    --bg:#000000; --card:#050508; --panel:#0A0A10; --panel2:#07070d;
+    --bg:#000000; --card:rgba(10,10,16,0.55); --panel:rgba(10,10,16,0.6); --panel2:#07070d;
     --pink:#ff00c8; --purple:#d8ae55; --cyan:#00eaff; --green:#00eaff; --gold:#d8ae55;
     --goldcell:#00EAFF; --goldborder:#E89B00;
     --border:rgba(0,234,255,.18); --border-hover:rgba(0,234,255,.4);
@@ -38,7 +38,7 @@
   @keyframes bob{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-7px) scale(1.05)}}
 
   /* HUD */
-  header{position:sticky;top:0;z-index:50;background:rgba(10,10,16,.88);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.07)}
+  header{position:sticky;top:0;z-index:50;background:rgba(10,10,16,.72);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.07)}
   .hud{display:flex;align-items:center;gap:12px;height:56px;max-width:1280px;margin:0 auto;padding:0 20px;flex-wrap:nowrap;overflow-x:auto}
   @media(min-width:768px){.hud{padding:0 32px}}
   .logo{font-weight:800;letter-spacing:.06em;font-size:17px;white-space:nowrap}
@@ -821,8 +821,8 @@
 })();
 </script>
 <div style="position:fixed;top:10px;right:10px;z-index:9999;display:flex;gap:8px;font-family:'Space Grotesk',Arial,sans-serif;">
-  <a href="https://anomartsy.xyz/games/" style="display:inline-block;padding:8px 14px;border-radius:999px;background:rgba(10,10,16,0.88);border:1px solid #00eaff;color:#00eaff;font-size:12px;font-weight:700;letter-spacing:0.12em;text-decoration:none;">&#8592; ALL GAMES</a>
-  <a href="https://anomartsy.xyz/" style="display:inline-block;padding:8px 14px;border-radius:999px;background:rgba(10,10,16,0.88);border:1px solid #ff00c8;color:#ff00c8;font-size:12px;font-weight:700;letter-spacing:0.12em;text-decoration:none;">HOME</a>
+  <a href="https://anomartsy.xyz/games/" style="display:inline-block;padding:8px 14px;border-radius:999px;background:rgba(10,10,16,0.72);border:1px solid #00eaff;color:#00eaff;font-size:12px;font-weight:700;letter-spacing:0.12em;text-decoration:none;">&#8592; ALL GAMES</a>
+  <a href="https://anomartsy.xyz/" style="display:inline-block;padding:8px 14px;border-radius:999px;background:rgba(10,10,16,0.72);border:1px solid #ff00c8;color:#ff00c8;font-size:12px;font-weight:700;letter-spacing:0.12em;text-decoration:none;">HOME</a>
 </div>
 </body>
 </html>
