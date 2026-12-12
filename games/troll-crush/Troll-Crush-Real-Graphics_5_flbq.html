@@ -20,7 +20,7 @@
 .ao-breathe-4{animation:aoAliveBreathe 4.1s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){.ao-breathe,.ao-breathe-1,.ao-breathe-2,.ao-breathe-3,.ao-breathe-4{animation:none}}
 
-</style><style>#ao-alive-sky{z-index:-1!important}</style>
+</style><style>#ao-alive-sky{z-index:0!important}</style>
 </head>
 <body>
 <canvas id="ao-alive-sky" aria-hidden="true"></canvas>
@@ -64,7 +64,7 @@
   window.addEventListener('resize',function(){if(rt)clearTimeout(rt);rt=setTimeout(function(){build();if(reduce)draw(1200);},200);});
 })();
 </script>
-<style>.beat-floor{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;-webkit-mask-image:linear-gradient(to bottom,transparent 0,transparent 16%,#000 28%);mask-image:linear-gradient(to bottom,transparent 0,transparent 16%,#000 28%)}</style>
+<style>.beat-floor{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;-webkit-mask-image:linear-gradient(to bottom,transparent 0,transparent 16%,#000 28%);mask-image:linear-gradient(to bottom,transparent 0,transparent 16%,#000 28%)}</style>
 <svg class="beat-floor" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="50" y1="24" x2="-40" y2="100" stroke="rgba(0,234,255,.16)" stroke-width=".18"/><line x1="50" y1="24" x2="-25" y2="100" stroke="rgba(0,234,255,.16)" stroke-width=".18"/><line x1="50" y1="24" x2="-12" y2="100" stroke="rgba(0,234,255,.16)" stroke-width=".18"/><line x1="50" y1="24" x2="0" y2="100" stroke="rgba(0,234,255,.16)" stroke-width=".18"/><line x1="50" y1="24" x2="10" y2="100" stroke="rgba(0,234,255,.16)" stroke-width=".18"/><line x1="50" y1="24" x2="20" y2="100" stroke="rgba(0,234,255,.16)" stroke-width=".18"/><line x1="50" y1="24" x2="30" y2="100" stroke="rgba(0,234,255,.16)" stroke-width=".18"/><line x1="50" y1="24" x2="40" y2="100" stroke="rgba(0,234,255,.16)" stroke-width=".18"/><line x1="50" y1="24" x2="50" y2="100" stroke="rgba(0,234,255,.16)" stroke-width=".18"/><line x1="50" y1="24" x2="60" y2="100" stroke="rgba(0,234,255,.16)" stroke-width=".18"/><line x1="50" y1="24" x2="70" y2="100" stroke="rgba(0,234,255,.16)" stroke-width=".18"/><line x1="50" y1="24" x2="80" y2="100" stroke="rgba(0,234,255,.16)" stroke-width=".18"/><line x1="50" y1="24" x2="90" y2="100" stroke="rgba(0,234,255,.16)" stroke-width=".18"/><line x1="50" y1="24" x2="100" y2="100" stroke="rgba(0,234,255,.16)" stroke-width=".18"/><line x1="50" y1="24" x2="112" y2="100" stroke="rgba(0,234,255,.16)" stroke-width=".18"/><line x1="50" y1="24" x2="125" y2="100" stroke="rgba(0,234,255,.16)" stroke-width=".18"/><line x1="50" y1="24" x2="140" y2="100" stroke="rgba(0,234,255,.16)" stroke-width=".18"/><line x1="0" y1="25.6" x2="100" y2="25.6" stroke="rgba(255,0,200,.20)" stroke-width=".2"/><line x1="0" y1="28.2" x2="100" y2="28.2" stroke="rgba(255,0,200,.20)" stroke-width=".2"/><line x1="0" y1="32.4" x2="100" y2="32.4" stroke="rgba(255,0,200,.20)" stroke-width=".2"/><line x1="0" y1="38.4" x2="100" y2="38.4" stroke="rgba(255,0,200,.20)" stroke-width=".2"/><line x1="0" y1="46.3" x2="100" y2="46.3" stroke="rgba(255,0,200,.20)" stroke-width=".2"/><line x1="0" y1="56.2" x2="100" y2="56.2" stroke="rgba(255,0,200,.20)" stroke-width=".2"/><line x1="0" y1="68.5" x2="100" y2="68.5" stroke="rgba(255,0,200,.20)" stroke-width=".2"/><line x1="0" y1="83.0" x2="100" y2="83.0" stroke="rgba(255,0,200,.20)" stroke-width=".2"/><line x1="0" y1="100.0" x2="100" y2="100.0" stroke="rgba(255,0,200,.20)" stroke-width=".2"/></svg>
   <div id="root"></div>
   
@@ -83,5 +83,5 @@ Error generating stack: `+f.message+`
   <a href="https://anomartsy.xyz/games/" style="display:inline-block;padding:8px 14px;border-radius:999px;background:rgba(10,10,16,0.88);border:1px solid #00eaff;color:#00eaff;font-size:12px;font-weight:700;letter-spacing:0.12em;text-decoration:none;">&#8592; ALL GAMES</a>
   <a href="https://anomartsy.xyz/" style="display:inline-block;padding:8px 14px;border-radius:999px;background:rgba(10,10,16,0.88);border:1px solid #ff00c8;color:#ff00c8;font-size:12px;font-weight:700;letter-spacing:0.12em;text-decoration:none;">HOME</a>
 </div>
-<style id="ao-grid-reveal">html,body{background:#000!important}#root>*{background:transparent!important;background-image:none!important}</style></body>
+<style id="ao-grid-reveal">html,body{background:#000!important}#root{position:relative;z-index:1}#root>*{background:transparent!important;background-image:none!important}</style></body>
 </html>
