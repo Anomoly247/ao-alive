@@ -9,19 +9,19 @@
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;700;800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#000000; --card:#050508; --panel:#0a0a12; --panel2:#07070d;
-    --pink:#f472b6; --purple:#a78bfa; --cyan:#22d3ee; --green:#22c55e; --gold:#fbbf24;
+    --bg:#000000; --card:#050508; --panel:#0A0A10; --panel2:#07070d;
+    --pink:#ff00c8; --purple:#d8ae55; --cyan:#00eaff; --green:#00eaff; --gold:#d8ae55;
     --goldcell:#FFC21A; --goldborder:#E89B00;
-    --border:rgba(167,139,250,.18); --border-hover:rgba(34,211,238,.4);
-    --grad:linear-gradient(90deg,#f472b6,#a78bfa,#22d3ee);
+    --border:rgba(0,234,255,.18); --border-hover:rgba(0,234,255,.4);
+    --grad:linear-gradient(90deg,#ff00c8,#d8ae55,#00eaff);
   }
   *{margin:0;padding:0;box-sizing:border-box}
   html{scroll-behavior:smooth}
-  body{background:var(--bg);color:#fff;font-family:'Geist',Inter,system-ui,sans-serif;min-height:100vh;overflow-x:hidden}
+  body{background:var(--bg);color:#fff;font-family:Georgia,'Times New Roman',serif;min-height:100vh;overflow-x:hidden}
   body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
-    background:radial-gradient(ellipse at 15% 0%,rgba(244,114,182,.10),transparent 45%),radial-gradient(ellipse at 90% 15%,rgba(34,211,238,.09),transparent 45%),radial-gradient(ellipse at 50% 100%,rgba(167,139,250,.08),transparent 50%)}
-  .mono{font-family:'Geist Mono',monospace}
-  .serif-i{font-family:'Instrument Serif',serif;font-style:italic}
+    background:radial-gradient(ellipse at 15% 0%,rgba(255,0,200,.10),transparent 45%),radial-gradient(ellipse at 90% 15%,rgba(0,234,255,.09),transparent 45%),radial-gradient(ellipse at 50% 100%,rgba(255,0,200,.07),transparent 50%)}
+  .mono{font-family:monospace}
+  .serif-i{font-family:Georgia,serif;font-style:italic}
   .grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
   .wrap{max-width:1280px;margin:0 auto;padding:0 20px;position:relative;z-index:1}
   @media(min-width:768px){.wrap{padding:0 32px}}
@@ -30,15 +30,15 @@
   @keyframes breathe{0%,100%{transform:scale(1) translateY(0)}50%{transform:scale(1.04) translateY(-4px)}}
   .br1{animation:breathe 3.2s ease-in-out infinite}
   .br2{animation:breathe 3.9s ease-in-out -1.4s infinite}
-  .br3{animation:breathe 4.6s ease-in-out -2.2s infinite}
-  .br4{animation:breathe 5.3s ease-in-out -.8s infinite}
+  .br3{animation:breathe 3.6s ease-in-out -2.2s infinite}
+  .br4{animation:breathe 4.1s ease-in-out -.8s infinite}
   @keyframes flyup{0%{opacity:0;transform:translateY(6px) scale(.8)}15%{opacity:1}100%{opacity:0;transform:translateY(-46px) scale(1.15)}}
   @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
   @keyframes popin{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.12)}100%{transform:scale(1);opacity:1}}
   @keyframes bob{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-7px) scale(1.05)}}
 
   /* HUD */
-  header{position:sticky;top:0;z-index:50;background:rgba(11,14,20,.88);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.07)}
+  header{position:sticky;top:0;z-index:50;background:rgba(10,10,16,.88);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.07)}
   .hud{display:flex;align-items:center;gap:12px;height:56px;max-width:1280px;margin:0 auto;padding:0 20px;flex-wrap:nowrap;overflow-x:auto}
   @media(min-width:768px){.hud{padding:0 32px}}
   .logo{font-weight:800;letter-spacing:.06em;font-size:17px;white-space:nowrap}
