@@ -305,6 +305,15 @@
   </div>
 
 
+  <!-- DRUM PADS -->
+  <section id="pads">
+    <div class="sec-head">
+      <h2>Drum Pads</h2>
+      <span class="sec-note">KEYS 1–6 WORK TOO!</span>
+    </div>
+    <div class="pads" id="padGrid"></div>
+  </section>
+
   <!-- MOUNT PARKING -->
   <section id="parking" style="max-width:1080px;margin:30px auto 0;padding:0 18px">
     <p class="eyebrow" style="text-align:center">Mount Parking · Beat Lab</p>
@@ -370,15 +379,6 @@
     </div>
   </section>
 
-  <!-- DRUM PADS -->
-  <section id="pads">
-    <div class="sec-head">
-      <h2>Drum Pads</h2>
-      <span class="sec-note">KEYS 1–6 WORK TOO!</span>
-    </div>
-    <div class="pads" id="padGrid"></div>
-  </section>
-
   <!-- LESSONS -->
   <section id="lessons">
     <div class="sec-head">
@@ -408,18 +408,24 @@
     [true,false,false,false,true,false,false,false,true,false,false,false,true,false,false,false],
     [false,false,false,false,true,false,false,false,false,false,false,false,true,false,false,false],
     [true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false],
+    [false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false],
+    [false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false],
     [true,false,false,false,false,false,true,false,false,false,true,false,false,false,false,false]
    ],
    'Star Beat':[
     [true,false,false,true,false,false,true,false,false,false,true,false,false,false,true,false],
     [false,false,true,false,false,false,false,true,false,false,true,false,false,false,false,true],
     [true,true,false,true,true,false,true,true,false,true,true,false,true,true,false,true],
+    [false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false],
+    [false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false],
     [false,false,false,false,true,false,false,false,false,true,false,false,false,false,true,false]
    ],
    'Forest Bounce':[
     [true,false,true,false,false,false,true,false,true,false,true,false,false,false,true,false],
     [false,false,false,false,true,false,false,false,false,false,false,false,true,false,false,false],
     [true,false,true,true,false,true,false,true,true,false,true,true,false,true,false,true],
+    [false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false],
+    [false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false],
     [false,true,false,false,false,true,false,false,false,true,false,false,false,true,false,false]
    ]
   };
@@ -428,25 +434,31 @@
     [true,false,false,false,false,false,false,false,true,false,false,false,false,false,false,false],
     [false,false,false,false,true,false,false,false,false,false,false,false,true,false,false,false],
     [false,false,false,false,false,false,true,false,false,false,false,false,false,false,true,false],
-    [false,false,true,false,false,false,false,false,false,false,true,false,false,false,false,false]
+    [false,false,true,false,false,false,false,false,false,false,true,false,false,false,false,false],
+    [false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false],
+    [false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false]
    ],
    'Ghost Groove':[
     [true,false,false,true,false,false,true,false,false,true,false,false,true,false,false,false],
     [false,false,true,false,false,true,false,false,false,false,true,false,false,true,false,false],
     [true,false,false,false,false,false,false,true,false,false,false,false,true,false,false,false],
-    [false,false,true,false,true,false,true,false,false,false,true,false,false,false,true,false]
+    [false,false,true,false,true,false,true,false,false,false,true,false,false,false,true,false],
+    [false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false],
+    [false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false]
    ],
    'Shadow Pulse':[
     [true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false],
     [false,false,false,false,true,false,false,false,false,false,false,false,true,false,false,false],
     [true,false,false,false,true,false,false,false,true,false,false,false,true,false,false,false],
-    [true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false]
+    [true,false,true,false,true,false,true,false,true,false,true,false,true,false,true,false],
+    [false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false],
+    [false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false]
    ]
   };
   var SHADOW_PRESET_BPM={'Midnight Haunt':80,'Ghost Groove':100,'Shadow Pulse':130};
   var SHADOW_PRESET_MOOD={'Midnight Haunt':'Slow • Sparse • Eerie chimes','Ghost Groove':'Bouncy ghost groove • Syncopated hats','Shadow Pulse':'Driving dark pulse • Heavy bass'};
-  var BRIGHT_ROWS=['Kick','Snare','Hi-Hat','Sparkle'];
-  var SHADOW_ROWS=['Shadow Bass','Ghost Whisper','Moon Chime','Night Hat'];
+  var BRIGHT_ROWS=['Kick','Snare','Hi-Hat','Clap','Bass','Sparkle'];
+  var SHADOW_ROWS=['Shadow Bass','Ghost Whisper','Moon Chime','Night Hat','Kick','Snare'];
   var PAD_SOUNDS=['Kick','Snare','Hi-Hat','Clap','Bass','Sparkle'];
   var PAD_COLORS=['#FF6B6B','#00EAFF','#2EC4B6','#8B5CF6','#4EA8FF','#FF8A3D'];
   var SHADOW_PAD_SOUNDS=['Shadow Bass','Ghost Whisper','Moon Chime','Night Hat','Kick','Snare'];
@@ -460,7 +472,7 @@
 
   function $(id){ return document.getElementById(id); }
   function clonePattern(p){ return p.map(function(r){ return r.slice(); }); }
-  function emptyPattern(){ return [0,1,2,3].map(function(){ return Array(16).fill(false); }); }
+  function emptyPattern(){ return [0,1,2,3,4,5].map(function(){ return Array(16).fill(false); }); }
 
   /* ===== State (mirrors the source) ===== */
   var beatPack='bright';
@@ -546,7 +558,7 @@
     for(var c=0;c<16;c++){
       var num=$('stepnum-'+c);
       if(num) num.classList.toggle('now', playing&&c===shownStep);
-      for(var r=0;r<4;r++){
+      for(var r=0;r<currentRows().length;r++){
         var cell=$('cell-'+r+'-'+c);
         if(cell) cell.classList.toggle('now', playing&&c===shownStep);
       }
@@ -645,7 +657,7 @@
   function tick(){
     var rows=currentRows();
     var s=step;
-    for(var i=0;i<4;i++){ if(pattern[i][s]) playSound(rows[i]); }
+    for(var i=0;i<rows.length;i++){ if(pattern[i][s]) playSound(rows[i]); }
     if(s===0&&tickCount>0){ beatCount++; $('statusText').textContent='Now Playing • Beat '+beatCount; }
     tickCount++;
     shownStep=s;
