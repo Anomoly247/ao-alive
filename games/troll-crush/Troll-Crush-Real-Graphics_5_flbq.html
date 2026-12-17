@@ -17,6 +17,12 @@
   header.sitehead .shop-pill{display:inline-block;color:var(--cyan);border:2px solid var(--cyan);border-radius:999px;background:#000;padding:8px 34px;font-weight:bold;letter-spacing:2px;text-decoration:none;box-shadow:0 0 14px rgba(0,234,255,.45)}
   header.sitehead .shop-pill:hover{box-shadow:0 0 24px rgba(0,234,255,.8);color:var(--gold);border-color:var(--gold)}
 </style>
+<style>
+  .doorbar{background:#000000;border-bottom:1px solid rgba(216,174,85,.55);padding:12px;text-align:center;font-family:Georgia,'Times New Roman',serif;}
+  .doorbar label{color:#00eaff;font-size:16px;margin-right:8px;}
+  .doorbar select{background:#000000;color:#00eaff;font-family:Georgia,'Times New Roman',serif;font-size:16px;border:1px solid #d8ae55;border-radius:6px;padding:6px 10px;max-width:90vw;}
+  .doorbar-note{display:none;color:#d8ae55;font-size:14px;margin:8px 0 0;}
+</style>
 </head>
 <body>
 <header class="sitehead">
@@ -31,6 +37,36 @@
     </nav>
     <p class="shoprow"><a class="shop-pill" href="https://anomarsty.lol/storefront/">SHOP</a></p>
   </header>
+<div class="doorbar">
+  <label for="doorPages">Door Pages</label>
+  <select id="doorPages" aria-label="Door Pages">
+    <option value="">Choose a door…</option>
+    <option value="">Library World</option>
+    <option value="">The Crossing</option>
+    <option value="">Sanctuary</option>
+    <option value="">Starlight Arcade</option>
+    <option value="">Glow Lessons</option>
+    <option value="https://anomartsy.xyz/moonberry/door/">Moonberry Farm</option>
+    <option value="">Color World</option>
+    <option value="">Emotions Flight</option>
+  </select>
+  <p class="doorbar-note" id="doorNote" role="status"></p>
+</div>
+<script>
+(function(){
+  var sel = document.getElementById('doorPages');
+  var note = document.getElementById('doorNote');
+  sel.addEventListener('change', function(){
+    if (sel.value) { window.location.href = sel.value; return; }
+    if (sel.selectedIndex > 0) {
+      note.textContent = sel.options[sel.selectedIndex].text + ' — door page not built yet.';
+      note.style.display = 'block';
+    } else {
+      note.style.display = 'none';
+    }
+  });
+})();
+</script>
 
 <style id="ao-alive-sky-style">
 #ao-alive-sky{position:fixed;inset:0;z-index:0;pointer-events:none}
