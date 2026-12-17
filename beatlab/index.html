@@ -238,6 +238,12 @@
   header.sitehead .shop-pill{display:inline-block;color:var(--cyan);border:2px solid var(--cyan);border-radius:999px;background:#000;padding:8px 34px;font-weight:bold;letter-spacing:2px;text-decoration:none;box-shadow:0 0 14px rgba(0,234,255,.45)}
   header.sitehead .shop-pill:hover{box-shadow:0 0 24px rgba(0,234,255,.8);color:var(--gold);border-color:var(--gold)}
 </style>
+<style>
+  .doorbar{background:#000000;border-bottom:1px solid rgba(216,174,85,.55);padding:12px;text-align:center;font-family:Georgia,'Times New Roman',serif;}
+  .doorbar label{color:#00eaff;font-size:16px;margin-right:8px;}
+  .doorbar select{background:#000000;color:#00eaff;font-family:Georgia,'Times New Roman',serif;font-size:16px;border:1px solid #d8ae55;border-radius:6px;padding:6px 10px;max-width:90vw;}
+  .doorbar-note{display:none;color:#d8ae55;font-size:14px;margin:8px 0 0;}
+</style>
 </head>
 <body>
 <header class="sitehead">
@@ -252,6 +258,36 @@
     </nav>
     <p class="shoprow"><a class="shop-pill" href="https://anomarsty.lol/storefront/">SHOP</a></p>
   </header>
+<div class="doorbar">
+  <label for="doorPages">Door Pages</label>
+  <select id="doorPages" aria-label="Door Pages">
+    <option value="">Choose a door…</option>
+    <option value="">Library World</option>
+    <option value="">The Crossing</option>
+    <option value="">Sanctuary</option>
+    <option value="">Starlight Arcade</option>
+    <option value="">Glow Lessons</option>
+    <option value="https://anomartsy.xyz/moonberry/door/">Moonberry Farm</option>
+    <option value="">Color World</option>
+    <option value="">Emotions Flight</option>
+  </select>
+  <p class="doorbar-note" id="doorNote" role="status"></p>
+</div>
+<script>
+(function(){
+  var sel = document.getElementById('doorPages');
+  var note = document.getElementById('doorNote');
+  sel.addEventListener('change', function(){
+    if (sel.value) { window.location.href = sel.value; return; }
+    if (sel.selectedIndex > 0) {
+      note.textContent = sel.options[sel.selectedIndex].text + ' — door page not built yet.';
+      note.style.display = 'block';
+    } else {
+      note.style.display = 'none';
+    }
+  });
+})();
+</script>
 
 <canvas id="ao-alive-sky" aria-hidden="true"></canvas>
 <div class="ao-grid"></div><div class="nebula"></div><div class="stars3"></div><div class="nebula2"></div><div class="stars2"></div><div class="stars4"></div><div class="meteors"><span class="meteor" style="top:7%;left:80%;width:118px;--a:-33deg;--d:-42vw;animation-duration:13s;animation-delay:2s"></span><span class="meteor" style="top:17%;left:93%;width:86px;--a:-29deg;--d:-34vw;animation-duration:19s;animation-delay:7s"></span><span class="meteor" style="top:3%;left:57%;width:132px;--a:-36deg;--d:-46vw;animation-duration:23s;animation-delay:12s"></span><span class="meteor" style="top:27%;left:88%;width:96px;--a:-31deg;--d:-38vw;animation-duration:16s;animation-delay:16.5s"></span><span class="meteor" style="top:12%;left:68%;width:104px;--a:-39deg;--d:-44vw;animation-duration:27s;animation-delay:21s"></span></div>
