@@ -165,7 +165,7 @@
   .bed.moonripe{box-shadow:0 0 0 2px rgba(0,234,255,.75),0 0 26px rgba(0,234,255,.5),inset 0 -10px 18px rgba(0,0,0,.6),inset 0 6px 12px rgba(255,0,200,.12)}
   .bed.moonripe .crop{width:86px;height:86px}
   .bed.moonripe .crop svg{filter:drop-shadow(0 0 8px rgba(0,234,255,.9))}
-  .bed.moonripe .crop img{filter:drop-shadow(0 0 8px rgba(0,234,255,.9))}
+  .bed.moonripe .crop img,.bed.ripe .crop img{filter:drop-shadow(0 0 8px rgba(0,234,255,.9))}
   .bed.moonripe .bedname{color:#c9fbff;font-weight:bold;text-shadow:0 0 8px rgba(0,234,255,.65)}
   /* the moonberry sign by the field */
   .moonsign{display:flex;align-items:center;gap:12px;width:fit-content;margin:4px 0 4px auto;background:rgba(10,10,16,.6);border:1px solid rgba(0,234,255,.35);border-radius:16px;padding:6px 16px 6px 8px}
@@ -474,7 +474,7 @@
     if(stage===1) inner=sprout;
     else if(stage===2) inner=sprout+plant;
     else if(stage===3) inner=plant+'<ellipse cx="41" cy="34" rx="9" ry="5" fill="#1fb6cf"/>';
-    else if(stage>=4){ if(s.moon) return '<img src="'+MOONIMG+'" alt="" aria-hidden="true">'; inner=plant+fruitShapes(s); }
+    else if(stage>=4){ if(s.moon) return '<img src="'+MOONIMG+'" alt="" aria-hidden="true">'; return '<img src="'+SEEDIMG[seedIdx]+'" alt="" aria-hidden="true">'; }
     return '<svg viewBox="0 0 82 70" aria-hidden="true">'+inner+'</svg>';
   }
   function seedIcon(seedIdx){
