@@ -49,7 +49,8 @@ button.mbay:focus-visible { outline: 2px solid #00eaff; outline-offset: 5px; bor
     .park-pad { position: relative; width: min(320px, 72vw); height: 190px; margin: 30px auto 0; }
     .park-pad .pad-ring { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); width: 300px; max-width: 72vw; height: 64px; border-radius: 50%; background: radial-gradient(ellipse at 50% 50%, rgba(0,234,255,.30) 0%, rgba(0,234,255,.11) 52%, rgba(0,234,255,0) 74%); box-shadow: inset 0 0 0 2px rgba(0,234,255,.30), 0 0 26px rgba(0,234,255,.14); animation: aoAliveBreathe 3.6s ease-in-out infinite; }
     .park-pad.lit .pad-ring { background: radial-gradient(ellipse at 50% 50%, rgba(0,234,255,.55) 0%, rgba(0,234,255,.22) 52%, rgba(0,234,255,0) 74%); box-shadow: inset 0 0 0 3px rgba(0,234,255,.95), 0 0 40px rgba(0,234,255,.5); }
-    .park-pad .pad-mount { position: absolute; left: 50%; bottom: 26px; transform: translateX(-50%); height: 158px; width: auto; max-width: 300px; object-fit: contain; filter: drop-shadow(0 0 22px rgba(0,234,255,.6)); animation: mfloaty 3.9s ease-in-out infinite; }
+    .park-pad .pad-mount { position: absolute; left: 50%; bottom: 26px; transform: translateX(-50%); height: 158px; width: auto; max-width: 300px; object-fit: contain; filter: drop-shadow(0 0 22px rgba(0,234,255,.6)); animation: mfloatyPad 3.9s ease-in-out infinite; }
+    @keyframes mfloatyPad { 0%,100% { transform: translate(-50%, 0); } 50% { transform: translate(-50%, -8px); } }
 </style>
   <link href="https://fonts.googleapis.com/css2?family=Gelasio:ital,wght@0,400;0,600;0,700;1,400&family=Great+Vibes&display=swap" rel="stylesheet">
   <style id="sitehead-from-nav-block">
