@@ -205,6 +205,7 @@ header.sitehead{position:relative;z-index:2;padding-top:12px}
   var line = document.getElementById('ridingLine');
   var pad = document.querySelector('.park-pad');
   var padImg = document.getElementById('padMount');
+  var PAD_FIX = { 'Jackalope': { dx: 0, dy: 14 }, 'Tiger': { dx: 4, dy: 0 } };
   function choose(name, save) {
     var chosenImg = null;
     bays.forEach(function (b) {
@@ -217,11 +218,16 @@ header.sitehead{position:relative;z-index:2;padding-top:12px}
       padImg.src = chosenImg.src;
       padImg.alt = chosenImg.alt;
       padImg.hidden = false;
+      var fx = PAD_FIX[name] || { dx: 0, dy: 0 };
+      padImg.style.marginLeft = fx.dx + 'px';
+      padImg.style.bottom = (26 - fx.dy) + 'px';
       pad.classList.add('lit');
       line.textContent = "You're riding the " + name;
       if (save) { try { localStorage.setItem(KEY, name); } catch (e) {} }
     } else {
       padImg.hidden = true;
+      padImg.style.marginLeft = '';
+      padImg.style.bottom = '';
       pad.classList.remove('lit');
       line.textContent = 'Choose your mount above \u2014 your ride will park here';
     }
