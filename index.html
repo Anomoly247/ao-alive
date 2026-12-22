@@ -22,6 +22,8 @@
   .keepers a img{display:block;height:clamp(120px,24vw,176px);width:auto}
   .keepers a:hover{filter:brightness(1.18) drop-shadow(0 0 10px rgba(0,234,255,.55))}
   .keepers a:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+  .home-movie{position:relative;z-index:1;width:97vw;max-width:960px;margin:18px auto 0;background:#000}
+  .home-movie video{display:block;width:100%;height:auto;background:#000}
   @keyframes aoAliveBreathe{0%,100%{opacity:.82}50%{opacity:1}}
   @media (prefers-reduced-motion: reduce){.door-name{animation:none}}
 </style>
@@ -106,6 +108,19 @@ header.sitehead .shop-btn:focus-visible{outline:2px solid var(--cyan);outline-of
       note.style.display = 'none';
     }
   });
+})();
+</script>
+<div class="home-movie">
+  <video id="homeTopMovie" muted playsinline preload="auto" poster="assets/ao-alive-home-top-poster.jpg" aria-label="AO ALIVE — the worlds of the AO Universe">
+    <source src="assets/ao-alive-home-top-movie.mp4" type="video/mp4">
+  </video>
+</div>
+<script>
+(function(){
+  var v=document.getElementById('homeTopMovie');
+  if(!v)return;
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!reduce){v.setAttribute('autoplay','');var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});}
 })();
 </script>
 <main>
