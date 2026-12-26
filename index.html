@@ -54,10 +54,20 @@
   @keyframes btnBreathe{from{transform:scale(1)}to{transform:scale(1.02)}}
   .btn-play{background:linear-gradient(135deg,#00eaff 0%,#00cfe8 100%);min-height:104px;
     animation:btnBreathe 3.6s ease-in-out .2s infinite alternate}
-  .btn-watch{background:linear-gradient(135deg,#d8ae55 0%,#c49b45 100%);
-    animation:btnBreathe 3.9s ease-in-out .4s infinite alternate}
-  .btn-color{background:linear-gradient(135deg,#ff00c8 0%,#ff4fd8 100%);
-    animation:btnBreathe 4.1s ease-in-out .6s infinite alternate}
+  a.btn-watch{background:transparent;color:#d8ae55;border:2px solid #d8ae55;
+    box-shadow:0 0 18px rgba(216,174,85,.55);
+    animation:glowGold 3.9s ease-in-out .4s infinite alternate}
+  a.btn-color{background:transparent;color:#ff00c8;border:2px solid #ff00c8;
+    box-shadow:0 0 18px rgba(255,0,200,.55);
+    animation:glowMagenta 4.1s ease-in-out .6s infinite alternate}
+  @keyframes glowGold{from{box-shadow:0 0 18px rgba(216,174,85,.55)}to{box-shadow:0 0 28px rgba(216,174,85,.9)}}
+  @keyframes glowMagenta{from{box-shadow:0 0 18px rgba(255,0,200,.55)}to{box-shadow:0 0 28px rgba(255,0,200,.9)}}
+  a.btn-watch .badge,a.btn-color .badge{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}
+  a.btn-watch .badge{border:2px solid #d8ae55;color:#d8ae55}
+  a.btn-color .badge{border:2px solid #ff00c8;color:#ff00c8}
+  a.btn-watch .sub,a.btn-color .sub{color:rgba(255,248,231,.75);opacity:1}
+  a.btn-watch:active{box-shadow:0 0 10px rgba(216,174,85,.9)}
+  a.btn-color:active{box-shadow:0 0 10px rgba(255,0,200,.9)}
   a.btn:active{animation:none}
   footer{margin-top:34px;font-size:14px;color:#A79B8C;font-weight:700}
   footer a{color:#A79B8C}
