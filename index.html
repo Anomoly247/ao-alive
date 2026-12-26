@@ -52,8 +52,9 @@
   a.btn .big{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:clamp(24px,6.5vw,30px);line-height:1.1;display:block}
   a.btn .sub{font-weight:700;font-size:clamp(14px,4vw,16px);opacity:.92;display:block;margin-top:2px}
   @keyframes btnBreathe{from{transform:scale(1)}to{transform:scale(1.02)}}
-  .btn-play{background:linear-gradient(135deg,#00eaff 0%,#00cfe8 100%);min-height:104px;
-    animation:btnBreathe 3.6s ease-in-out .2s infinite alternate}
+  a.btn-play{background:transparent;color:#00eaff;border:2px solid #00eaff;min-height:104px;
+    box-shadow:0 0 18px rgba(0,234,255,.55);
+    animation:glowCyan 3.6s ease-in-out .2s infinite alternate}
   a.btn-watch{background:transparent;color:#d8ae55;border:2px solid #d8ae55;
     box-shadow:0 0 18px rgba(216,174,85,.55);
     animation:glowGold 3.9s ease-in-out .4s infinite alternate}
@@ -62,10 +63,13 @@
     animation:glowMagenta 4.1s ease-in-out .6s infinite alternate}
   @keyframes glowGold{from{box-shadow:0 0 18px rgba(216,174,85,.55)}to{box-shadow:0 0 28px rgba(216,174,85,.9)}}
   @keyframes glowMagenta{from{box-shadow:0 0 18px rgba(255,0,200,.55)}to{box-shadow:0 0 28px rgba(255,0,200,.9)}}
-  a.btn-watch .badge,a.btn-color .badge{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}
+  @keyframes glowCyan{from{box-shadow:0 0 18px rgba(0,234,255,.55)}to{box-shadow:0 0 28px rgba(0,234,255,.9)}}
+  a.btn-play .badge,a.btn-watch .badge,a.btn-color .badge{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}
+  a.btn-play .badge{border:2px solid #00eaff;color:#00eaff}
   a.btn-watch .badge{border:2px solid #d8ae55;color:#d8ae55}
   a.btn-color .badge{border:2px solid #ff00c8;color:#ff00c8}
-  a.btn-watch .sub,a.btn-color .sub{color:rgba(255,248,231,.75);opacity:1}
+  a.btn-play .sub,a.btn-watch .sub,a.btn-color .sub{color:rgba(255,248,231,.75);opacity:1}
+  a.btn-play:active{box-shadow:0 0 10px rgba(0,234,255,.9)}
   a.btn-watch:active{box-shadow:0 0 10px rgba(216,174,85,.9)}
   a.btn-color:active{box-shadow:0 0 10px rgba(255,0,200,.9)}
   a.btn:active{animation:none}
