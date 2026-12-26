@@ -338,7 +338,7 @@
         </div>
       </div>
     </div>
-    <p class="keys-hint">On a keyboard: <b>Arrow keys</b> or <b>W A S D</b> to move · <b>Space</b> to bark · <b>P</b> to pause<br/>On a phone: use the pad and the big BARK button. Barking stuns trolls — use it when they get close to Ozka.</p>
+    <p class="keys-hint">On a keyboard: <b>Arrow keys</b> or <b>W A S D</b> to move · <b>Space</b> to bark · <b>P</b> to pause<br/>On a phone: use the pad and the big BARK button. Barking stuns trolls — use it when they get close to Ozka.<br/>With a mouse: <b>move</b> to steer Tater · <b>click</b> to bark.</p>
   </section>
 
   <section class="shelf" aria-label="Meet the squad">
@@ -934,6 +934,45 @@ canvas.addEventListener('pointerup', function(e){
   }
   swipeStart = null;
 });
+
+/* ---------- mouse steering (standalone page addition) ----------
+   Move the mouse over the vault to steer Tater; a click barks.
+   Mouse only: every handler checks pointerType, so touch swipe
+   and the D-pad keep working exactly as before. Steering also
+   refreshes on a light interval, so Tater keeps following the
+   pointer even while the pointer sits still. */
+var mousePt = null, mouseIn = false, mouseDownAt = null;
+function mouseToGame(e){
+  var r = canvas.getBoundingClientRect();
+  return { x:(e.clientX - r.left) * (canvas.width / r.width),
+           y:(e.clientY - r.top) * (canvas.height / r.height) };
+}
+function mouseSteer(){
+  if(!mouseIn || !mousePt || !state.tater || state.mode !== 'playing') return;
+  var dx = mousePt.x - state.tater.px, dy = mousePt.y - state.tater.py;
+  if(Math.abs(dx) < TW/2 && Math.abs(dy) < TH/2) return; /* deadzone: half a cell */
+  if(Math.abs(dx) > Math.abs(dy)) setDir(dx > 0 ? 'right' : 'left');
+  else setDir(dy > 0 ? 'down' : 'up');
+}
+canvas.addEventListener('pointermove', function(e){
+  if(e.pointerType !== 'mouse') return;
+  mousePt = mouseToGame(e); mouseIn = true; mouseSteer();
+});
+canvas.addEventListener('pointerleave', function(e){
+  if(e.pointerType !== 'mouse') return;
+  mouseIn = false;
+});
+canvas.addEventListener('pointerdown', function(e){
+  if(e.pointerType !== 'mouse') return;
+  mouseDownAt = {x:e.clientX, y:e.clientY};
+});
+canvas.addEventListener('pointerup', function(e){
+  if(e.pointerType !== 'mouse' || !mouseDownAt) return;
+  var moved = Math.hypot(e.clientX - mouseDownAt.x, e.clientY - mouseDownAt.y);
+  mouseDownAt = null;
+  if(moved < 8) bark(); /* a true click barks; a drag does not */
+});
+setInterval(mouseSteer, 90);
 
 document.getElementById('barkBtn').addEventListener('click', bark);
 document.getElementById('startBtn').addEventListener('click', function(){ sfx.door(); startGame(); });
